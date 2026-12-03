@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CoreIRC — a zero-dependency, IRC-style real-time web chat." />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>CoreIRC — IRC-style web chat</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>" />
+</head>
+<body>
+  <!-- Login overlay -->
+  <div id="login" class="overlay">
+    <div class="login-card">
+      <h1 class="logo">Core<span>IRC</span></h1>
+      <p class="tagline">zero-dependency IRC-style web chat</p>
+      <form id="login-form" autocomplete="off">
+        <input id="nick-input" placeholder="pick a nick" maxlength="24" required autofocus />
+        <button type="submit">Connect</button>
+      </form>
+      <p id="login-error" class="login-error"></p>
+      <p class="hint">Tip: no registration needed — just choose a nick.</p>
+    </div>
+  </div>
+
+  <!-- Chat app -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">Core<span>IRC</span></div>
+      <div class="nick-label">connected as <b id="my-nick"></b></div>
+      <ul id="channel-list" class="channel-list"></ul>
+      <form id="join-form" autocomplete="off">
+        <input id="join-input" list="channel-suggestions" placeholder="+ join #channel" />
+        <datalist id="channel-suggestions"></datalist>
+      </form>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <h2 id="chan-name">#…</h2>
+        <p id="chan-topic"></p>
+      </header>
+      <div id="messages" class="messages"></div>
+      <form id="say-form" class="say" autocomplete="off">
+        <input id="say-input" placeholder="…" disabled />
+        <button type="submit">Send</button>
+      </form>
+    </main>
+
+    <aside class="users">
+      <h3>Members <span id="user-count"></span></h3>
+      <ul id="user-list"></ul>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

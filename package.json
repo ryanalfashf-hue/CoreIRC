@@ -1,0 +1,27 @@
+{
+  "name": "coreirc",
+  "version": "1.0.0",
+  "description": "CoreIRC — a zero-dependency, IRC-style real-time web chat (hand-rolled WebSockets + vanilla JS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smoke-test": "node scripts/smoke-test.js"
+  },
+  "keywords": [
+    "irc",
+    "chat",
+    "websocket",
+    "realtime",
+    "zero-dependency",
+    "vanilla-js"
+  ],
+  "author": "ryanalfashf-hue",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ryanalfashf-hue/CoreIRC.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
